@@ -3,7 +3,8 @@
 The gateway lets you use
 [OpenPCOMM in your browser](https://openpcomm.github.io/terminal/). It is a
 small program that you start on your own computer. It connects the web page
-to the mainframes and IBM i systems that you select, and to no others.
+to the mainframes (3270) and IBM i systems (5250) that you select, and to no
+others. It is available for Windows, macOS and Linux.
 
 Your data goes from your computer to your host. It does not go through a
 server of ours.
@@ -25,6 +26,9 @@ warning the first time.
 
 For encryption, other ports and all options, refer to
 [Gateway details](DETAILS.md).
+
+For a program without a browser, get
+[OpenPCOMM for your computer](https://github.com/OpenPCOMM/PCOMM).
 
 OpenPCOMM is not an IBM product. IBM is a trademark of International
 Business Machines Corporation.
