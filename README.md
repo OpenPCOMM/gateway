@@ -1,1 +1,31 @@
-# gateway
+# OpenPCOMM gateway
+
+The gateway lets you use
+[OpenPCOMM in your browser](https://openpcomm.github.io/terminal/). It is a
+small program that you start on your own computer. It connects the web page
+to the mainframes and IBM i systems that you select, and to no others.
+
+Your data goes from your computer to your host. It does not go through a
+server of ours.
+
+## Start it
+
+1. Get the file for your computer from the
+   [releases](https://github.com/OpenPCOMM/gateway/releases) and open it.
+2. Start `openpcomm-gateway`. Type the name of your host when it asks.
+3. Open <http://127.0.0.1:8023>, or the
+   [public page](https://openpcomm.github.io/terminal/).
+
+The files have no signature at this time, so Windows and macOS show a
+warning the first time.
+
+For encryption, other ports and all options, refer to
+[Gateway details](DETAILS.md).
+
+OpenPCOMM is not an IBM product. IBM is a trademark of International
+Business Machines Corporation.
+
+## License
+
+The gateway is available under the [AGPL-3.0-only](LICENSE) license. A
+[commercial license](COMMERCIAL.md) is also available.

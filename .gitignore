@@ -1,0 +1,4 @@
+/out/
+/openpcomm-gateway*
+/page/*
+!/page/README.md
