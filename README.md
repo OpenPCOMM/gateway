@@ -16,6 +16,10 @@ server of ours.
 3. Open <http://127.0.0.1:8023>, or the
    [public page](https://openpcomm.github.io/terminal/).
 
+To try the newest changes, get the
+[latest build](https://github.com/OpenPCOMM/gateway/releases/tag/latest-build).
+It can have errors.
+
 The files have no signature at this time, so Windows and macOS show a
 warning the first time.
 

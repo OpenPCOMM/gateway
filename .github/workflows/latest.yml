@@ -1,0 +1,41 @@
+# Puts the newest gateway, with the newest web page of PCOMM, into the
+# pre-release "latest-build".
+name: Latest build
+
+on:
+  workflow_run:
+    workflows: [Build]
+    types: [completed]
+    branches: [main]
+  # PCOMM cannot start this workflow, so get its page one time each day.
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: latest-build
+
+jobs:
+  publish:
+    # A pull request from a fork can also have a branch with the name main.
+    if: >-
+      github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - run: tools/get-page.sh --latest
+      - run: go test ./...
+      - run: tools/build.sh latest
+      - uses: OpenPCOMM/PCOMM/.github/actions/latest-build@main
+        with:
+          files: out
+          notes: .github/latest-build.md
