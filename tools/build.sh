@@ -3,9 +3,14 @@
 #
 # Build the packages for all systems in the directory out. First use
 # tools/get-page.sh.
+#
+#   tools/build.sh [LABEL]
+#
+#   LABEL   The version in the file names and in the program, for example
+#           latest. The default is the number in VERSION.
 set -eu
 cd "$(dirname "$0")/.."
-version=$(cat VERSION)
+version=${1:-$(cat VERSION)}
 test -f page/index.html || { echo "First start tools/get-page.sh." >&2; exit 1; }
 rm -rf out
 mkdir out

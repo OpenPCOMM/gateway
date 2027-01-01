@@ -86,3 +86,18 @@ The result of January 2027 was approximately 0.03 ms.
 1. If there is a new page, change `page-version.txt` and
    `page-sha256.txt`. The checksum is in the release of the page.
 2. Change the number in `VERSION`. After the merge, CI makes the release.
+
+## The latest build
+
+`latest.yml` replaces the files of the pre-release
+[latest-build](https://github.com/OpenPCOMM/gateway/releases/tag/latest-build)
+after each commit on `main`, and one time each day. The files have the
+newest web page of PCOMM, and not the page in `page-version.txt`. To make
+them on your computer:
+
+    tools/get-page.sh --latest
+    tools/build.sh latest
+
+The workflow uses the
+[latest-build action of PCOMM](https://github.com/OpenPCOMM/PCOMM/tree/main/.github/actions/latest-build).
+The text of the release is `.github/latest-build.md`.
